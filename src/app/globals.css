@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "./shared.css";
+@import "./navigation.css";
+@import "./opening.css";
+@import "./opportunity.css";
+@import "./contact.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .band-photo {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes settle {
+      from { transform: translateY(16px); }
+      to { transform: translateY(0); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

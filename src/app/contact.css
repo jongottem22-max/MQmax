@@ -1,0 +1,87 @@
+/* Questions */
+.faq { display: grid; gap: 30px; max-width: 1216px; }
+.faq-intro p { margin-block: 16px; font-size: 1.07rem; max-width: 36ch; text-wrap: pretty; }
+.questions { border-top: 1px solid var(--line); }
+.questions details { border-bottom: 1px solid var(--line); }
+.questions summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-block: 17px;
+  font-size: clamp(1rem, 1.32vw, 1.17rem);
+  line-height: 1.38;
+  font-weight: 670;
+  letter-spacing: -.016em;
+  transition: color .2s;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary > span {
+  display: grid;
+  place-items: center;
+  flex-basis: 31px;
+  flex-shrink: 0;
+  height: 31px;
+  color: var(--teal-dark);
+  background: #e7f8f3;
+  border-radius: 50%;
+  transition: background-color .2s, color .2s, transform .24s var(--ease);
+}
+.questions [open] summary, .questions summary:hover { color: var(--teal-dark); }
+.questions summary:hover > span { background-color: #ccf1e8; }
+.questions [open] summary > span { background-color: var(--teal); color: white; transform: rotate(45deg); }
+.questions p { padding: 0 5% 23px 0; line-height: 1.65; font-size: clamp(.97rem, 1.15vw, 1.065rem); }
+.questions [open] p { animation: pop-in .24s var(--ease); }
+
+/* Closing landscape and contact links */
+.closing {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  padding-block: 58px 120px;
+  min-height: 423px;
+  background: #e4f8fa url('/images/coast.svg') center bottom / auto 59% no-repeat;
+}
+.closing h2 { margin: 0 auto; max-width: 17ch; }
+.closing p { max-width: 51ch; margin: 18px auto 25px; font-size: clamp(1rem, 1.28vw, 1.2rem); text-wrap: balance; }
+.closing .button { min-height: 58px; font-size: clamp(1rem, 1.45vw, 1.26rem); }
+.site-footer { padding-block: 37px 25px; }
+.footer-main, .footer-legal { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.footer-main address { display: flex; flex-wrap: wrap; gap: 14px 38px; justify-content: center; font-style: normal; }
+.footer-main address > *, .back-link { display: flex; align-items: center; gap: 9px; font-size: .995rem; font-weight: 590; transition: color .18s; }
+.footer-main address svg { color: var(--teal); }
+.back-link { gap: 12px; font-size: .95rem; font-weight: 650; }
+.back-link span { padding: 9px; border-radius: 50%; background-color: var(--sky); transition: background-color .2s, transform .2s; }
+.back-link:hover span { background: var(--mint); transform: translateY(-2px); }
+.footer-legal { text-align: center; margin-top: 30px; padding-top: 23px; border-top: 1px solid var(--line); color: var(--body); font-size: .88rem; gap: 15px; }
+.footer-legal-labels { display: flex; gap: 20px; flex: none; color: #758590; font-weight: 560; }
+.footer-main address a { min-height: 40px; }
+.footer-main address > a:hover, .back-link:hover { color: var(--teal); }
+
+@media (min-width: 650px) {
+  .closing { background-size: auto 84%; }
+  .closing .button { padding-inline: 32px; min-height: 62px; }
+  .footer-main, .footer-legal { flex-direction: row; justify-content: space-between; }
+  .footer-main address { column-gap: 30px; }
+  .footer-legal { text-align: left; }
+}
+@media (min-width: 870px) {
+  .faq { grid-template-columns: .86fr 1.55fr; align-items: start; gap: clamp(42px, 6.5vw, 115px); }
+  .faq-intro { position: sticky; top: calc(var(--header-size) + 36px); }
+  .faq-intro p { font-size: clamp(1.065rem, 1.3vw, 1.17rem); margin-block: 22px; max-width: 32ch; }
+  .faq-intro .inline-phone { font-size: 1.34rem; }
+  .questions summary { padding-block: 20px; }
+  .questions summary > span { height: 34px; flex-basis: 34px; }
+  .closing { background-size: cover; min-height: clamp(445px, 31.25vw, 610px); padding-block: 66px 111px; }
+  .closing p { margin-bottom: 28px; }
+  .footer-main address { column-gap: clamp(27px, 3.25vw, 58px); }
+  .footer-main address a { font-weight: 690; }
+  .site-footer { padding-block: 45px 29px; }
+}
+@media (min-width: 1530px) {
+  .closing { padding-block: 75px 125px; }
+}
+@media (min-width: 1952px) {
+  .closing { background-size: 100% auto; min-height: 31.25vw; }
+}
