@@ -1,0 +1,128 @@
+:root {
+  --ink: #0a2543;
+  --body: #405468;
+  --teal: #008270;
+  --teal-dark: #006f60;
+  --aqua: #009883;
+  --mint: #ddf7ef;
+  --gold: #ffc039;
+  --line: #dce8ea;
+  --sky: #f1faf9;
+  --edge: 5vw;
+  --header-size: 68px;
+  --max-width: 1280px;
+  --section-space: clamp(64px, 7.2vw, 112px);
+  --ease: cubic-bezier(.22, .68, .29, 1);
+}
+
+html {
+  background: white;
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Offset in-page targets, without scrolling the page when a sticky control receives focus. */
+main[id], section[id], main a, .questions summary, footer a, footer button {
+  scroll-margin-top: var(--header-size);
+}
+
+body {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 435;
+  line-height: 1.58;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { color: var(--ink); background: #aceddc; }
+:focus-visible { outline: 3px solid #248ad3; outline-offset: 5px; }
+button, summary { cursor: pointer; }
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+svg { display: block; flex: none; }
+p { color: var(--body); }
+
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 780;
+  line-height: 1.14;
+  letter-spacing: -.047em;
+}
+
+h2 { font-size: clamp(2rem, 3.35vw, 3.15rem); letter-spacing: -.038em; word-spacing: .03em; text-wrap: balance; }
+h3 { font-size: clamp(1.17rem, 1.53vw, 1.4rem); line-height: 1.28; font-weight: 750; letter-spacing: -.029em; word-spacing: .024em; }
+
+.wrap {
+  width: min(calc(100% - 2 * var(--edge)), var(--max-width));
+  margin-inline: auto;
+}
+
+.content-band { padding-block: var(--section-space); }
+.section-heading { text-align: center; font-size: clamp(1.88rem, 3.05vw, 2.9rem); }
+.section-heading > span, .accent-word { position: relative; }
+.accent-word { color: var(--aqua); white-space: nowrap; }
+.brush { position: absolute; width: 102%; height: .285em; bottom: -.18em; left: -.5%; color: var(--gold); pointer-events: none; }
+.rays { position: absolute; color: var(--gold); width: .82em; right: -.88em; top: -.19em; pointer-events: none; }
+.number, .text-phone, .inline-phone { white-space: nowrap; font-variant-numeric: lining-nums; }
+
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: 54px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 710;
+  letter-spacing: -.012em;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform .22s var(--ease), background-color .22s, box-shadow .22s, border-color .22s, color .22s;
+}
+.button svg { width: 1.2em; height: 1.2em; }
+.button-teal { background-color: var(--teal); color: #fff; box-shadow: 0 8px 18px -5px #0083714f; }
+.button-navy { background-color: var(--ink); color: #fff; }
+.button-gold { background-color: var(--gold); color: var(--ink); box-shadow: 0 8px 16px -7px #071c2c55; }
+.text-phone { color: var(--teal-dark); font-weight: 730; }
+.inline-phone { display: inline-flex; gap: 10px; align-items: center; font-weight: 760; font-size: 1.22rem; color: var(--teal); transition: color .2s; }
+
+@media (hover: hover) {
+  .button:hover { transform: translateY(-2px); }
+  .button-teal:hover { background-color: #006e5f; box-shadow: 0 9px 22px -5px #00837169; }
+  .button-navy:hover { background-color: #103958; box-shadow: 0 6px 16px -5px #0a25434a; }
+  .button-gold:hover { background-color: #ffd361; box-shadow: 0 9px 20px -5px #06182b96; }
+  .text-phone:hover, .inline-phone:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: .22em; }
+}
+.button:active { transform: translateY(1px); box-shadow: none; }
+
+@media (max-width: 359px) {
+  :root { --header-size: 62px; }
+  .button { font-size: .91rem; padding-inline: 18px; }
+}
+
+@media (min-width: 600px) {
+  :root { --header-size: 76px; }
+  h2 { font-size: clamp(2.35rem, 3.35vw, 3.15rem); }
+  .section-heading { font-size: clamp(2.2rem, 3.05vw, 2.9rem); }
+  .button { min-height: 56px; font-size: 1.045rem; padding-inline: 27px; }
+}
+
+@media (min-width: 1120px) {
+  :root { --header-size: 84px; --edge: 5.8vw; }
+  .button { min-height: 58px; font-size: clamp(1.04rem, 1.23vw, 1.13rem); padding-inline: 29px; }
+}
+
+@media (min-width: 1230px) {
+  :root { --edge: 6.25vw; }
+}
+
+@media (min-width: 1510px) {
+  :root { --header-size: 90px; }
+}

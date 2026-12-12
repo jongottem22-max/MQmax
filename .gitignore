@@ -1,0 +1,16 @@
+# Local dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.cache/
+
+# Secrets, provider settings and downloaded archives
+.env*
+!.env.example
+.vercel/
+/google_drive/
+*.zip
+.DS_Store
