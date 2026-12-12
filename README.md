@@ -32,3 +32,10 @@ Before publishing, place the original files in `public/images/` and rebuild. `np
 | `orientation.webp` | Orientation session |
 | `remote-work.webp` | Eligibility section |
 | `share-fr.jpg`, `share-en.jpg` | French and English link previews (1200 × 630) |
+
+### Publish when the originals are ready
+
+1. On the default branch, confirm `npm ci`, `npm run build:pages`, and `npm run check:pages` pass. Pushing code does not publish the site.
+2. Verify ownership of `teletravail974.com` in the owner's GitHub Pages settings. In the repository under **Settings → Pages**, choose **GitHub Actions** and save `teletravail974.com` as the custom domain. `public/CNAME` configures the build but does not claim the domain on GitHub.
+3. Run **Actions → Publish website → Run workflow** on the default branch. The manual workflow checks the Pages host and files before deploying only `out/`.
+4. After GitHub accepts the domain and the deployment succeeds, point the apex `@` to the GitHub Pages A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`. For `www`, use a CNAME to `jongottem22-max.github.io` (no path). Preserve unrelated records such as mail settings. Enable **Enforce HTTPS** once the certificate is ready.
