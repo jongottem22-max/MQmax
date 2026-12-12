@@ -2,23 +2,22 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { en } from "@/content/en";
 import { fr } from "@/content/fr";
-import type { Language } from "./office";
+import { languages, localePath } from "./office";
 
 const translations = { en, fr };
 export type RouteProps = { params: Promise<{ locale?: string[] }> };
 
 export async function localizedPage(params: RouteProps["params"]) {
   const { locale = [] } = await params;
-  if (locale.length > 1 || (locale.length === 1 && locale[0] !== "en")) notFound();
-  // French is the primary language of Réunion Island, so it lives at the root.
-  const language: Language = locale.length ? "en" : "fr";
+  const language = languages.find((code) => code === (locale[0] ?? "fr"));
+  if (!language || locale.length > 1) notFound();
   return { language, copy: translations[language] };
 }
 
-export { localePath } from "./office";
+export { localePath };
 
 export function languageAlternates() {
-  return { fr: "/", en: "/en", "x-default": "/" };
+  return { fr: localePath("fr"), en: localePath("en"), "x-default": localePath("fr") };
 }
 
 // Use the public site origin when configured; previews also get valid absolute links.

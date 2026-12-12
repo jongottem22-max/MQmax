@@ -8,8 +8,11 @@ export const office = {
 export const languages = ["fr", "en"] as const;
 export type Language = (typeof languages)[number];
 
+export const staticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
 export function localePath(language: Language) {
-  return language === "fr" ? "/" : "/en";
+  if (language === "fr") return "/";
+  return staticExport ? "/en/" : "/en";
 }
 
 export const sections = ["overview", "orientation", "how-it-works", "who-can-apply", "faq"] as const;

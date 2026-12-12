@@ -3,7 +3,14 @@ import { MobileCallBar } from "@/components/Actions";
 import { Hero, Benefits } from "@/components/Opening";
 import { Orientation, Steps, Eligibility } from "@/components/Opportunity";
 import { Faq, Closing, SiteFooter } from "@/components/Contact";
+import { languages } from "@/lib/office";
 import { localizedPage, type RouteProps } from "@/lib/site";
+
+// GitHub Pages cannot issue the server redirect, so also serve old /fr/ links
+// with the root as their canonical URL.
+export function generateStaticParams() {
+  return [{ locale: [] }, ...languages.map((code) => ({ locale: [code] }))];
+}
 
 export default async function Home({ params }: RouteProps) {
   const { language, copy } = await localizedPage(params);

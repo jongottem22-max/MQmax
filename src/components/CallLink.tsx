@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { office, type CallPlacement, type Language } from "@/lib/office";
+import { office, staticExport, type CallPlacement, type Language } from "@/lib/office";
 
 type CallLinkProps = {
   language: Language;
@@ -13,6 +13,7 @@ type CallLinkProps = {
 
 export function CallLink({ language, placement, children, className, label }: CallLinkProps) {
   function countTap() {
+    if (staticExport) return;
     if (navigator.doNotTrack === "1" || ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
     // Never delay the native telephone link or require JavaScript to place a call.
     void fetch("/api/call-intent", {
