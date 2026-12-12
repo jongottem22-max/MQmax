@@ -22,7 +22,13 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { copy, language } = await localizedPage(params);
   const path = localePath(language);
-  const image = { url: `/images/share-${language}.jpg`, width: 1200, height: 630, alt: copy.meta.title };
+  const image = {
+    url: `/images/share-${language}.jpg`,
+    type: "image/jpeg",
+    width: 1200,
+    height: 630,
+    alt: copy.shareImageAlt,
+  };
   return {
     ...copy.meta,
     metadataBase: new URL(await siteUrl()),
@@ -32,6 +38,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
     openGraph: {
       ...copy.meta,
       type: "website",
+      siteName: `Réunion – ${copy.descriptor}`,
       url: path,
       locale: language === "en" ? "en_RE" : "fr_RE",
       alternateLocale: language === "en" ? "fr_RE" : "en_RE",

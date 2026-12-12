@@ -24,7 +24,7 @@ Keep database credentials out of Git. Use the host's environment settings or an 
 
 `npm run build:pages` produces `out/` for the root of the custom domain in `public/CNAME`. The export includes `/`, `/en/`, and a `/fr/` alias for older links. It uses local fonts and images and makes no requests to the optional tap counter. Don't publish this build at a `/MQmax/` subpath.
 
-Before publishing, place the original files in `public/images/` and rebuild. `npm run check:pages` checks the exported files and blocks publication if any are missing or empty.
+The images in `public/images/` ship with the site. The French pages (`/` and `/fr/`) use `share-fr.jpg` for link previews; `/en/` uses `share-en.jpg`. Keep the JPEGs at 1200 × 630 to match the Open Graph metadata. After changing images, rebuild and run `npm run check:pages` to check for missing or empty files.
 
 | File | Purpose |
 | --- | --- |
@@ -33,7 +33,7 @@ Before publishing, place the original files in `public/images/` and rebuild. `np
 | `remote-work.webp` | Eligibility section |
 | `share-fr.jpg`, `share-en.jpg` | French and English link previews (1200 × 630) |
 
-### Publish when the originals are ready
+### Publishing
 
 1. On the default branch, confirm `npm ci`, `npm run build:pages`, and `npm run check:pages` pass. Pushing code does not publish the site.
 2. Verify ownership of `teletravail974.com` in the owner's GitHub Pages settings. In the repository under **Settings → Pages**, choose **GitHub Actions** and save `teletravail974.com` as the custom domain. `public/CNAME` configures the build but does not claim the domain on GitHub.

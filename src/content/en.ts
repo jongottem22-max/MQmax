@@ -3,6 +3,7 @@ export const en = {
     title: "Online Work in Réunion Island | Paid Orientation in Saint-Pierre",
     description: "Explore online jobs and work-from-home opportunities in Réunion Island. Call 0692 50 46 09 for paid orientation, eligibility and payment details in Saint-Pierre.",
   },
+  shareImageAlt: "Remote work in Réunion. Orientation in Saint-Pierre. A woman works on a laptop overlooking the ocean.",
   location: "Saint-Pierre, Réunion Island",
   descriptor: "Online work",
   callNow: "Call now",

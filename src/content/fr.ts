@@ -5,6 +5,7 @@ export const fr: SiteCopy = {
     title: "Travail en ligne à La Réunion | Orientation rémunérée à Saint-Pierre",
     description: "Découvrez les possibilités de télétravail à La Réunion. Appelez le 0692 50 46 09 à Saint-Pierre pour connaître les conditions de l’orientation rémunérée.",
   },
+  shareImageAlt: "Télétravail à La Réunion. Orientation à Saint-Pierre. Une femme travaille sur son ordinateur face à l’océan.",
   location: "Saint-Pierre, La Réunion",
   descriptor: "Travail en ligne",
   callNow: "Appelez le",
